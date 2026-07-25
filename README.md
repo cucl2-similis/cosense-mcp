@@ -61,7 +61,7 @@ Cosense API (scrapbox.io)
   "mcpServers": {
     "cosense": {
       "command": "java",
-      "args": ["-jar", "/path/to/cosense-mcp-1.0.0-SNAPSHOT.jar"],
+      "args": ["-jar", "/path/to/cosense-mcp-1.0.0.jar"],
       "env": {
         "COSENSE_PROJECT_NAME": "your-project-name",
         "COSENSE_CONNECT_SID": "s%3A..."
@@ -76,7 +76,7 @@ Cosense API (scrapbox.io)
 ```bash
 COSENSE_PROJECT_NAME=your-project \
 COSENSE_CONNECT_SID='s%3A...' \
-java -jar cosense-mcp-1.0.0-SNAPSHOT.jar
+java -jar cosense-mcp-1.0.0.jar
 ```
 
 ## 環境変数

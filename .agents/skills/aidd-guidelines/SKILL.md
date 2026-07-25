@@ -46,7 +46,7 @@ description: AIDD（AI駆動開発）において準拠すべき開発プロセ�
   以下の手順をユーザーに案内し、確認完了の報告を受けてから対応完了とする。
   1. `./mvnw clean package` でJARをビルドする。
   2. 以下のコマンドでMCP Inspectorを起動する。  
-     `npx @modelcontextprotocol/inspector %JAVA_HOME%/bin/java -jar ./target/cosense-mcp-1.0.0-SNAPSHOT.jar`
+     `npx @modelcontextprotocol/inspector %JAVA_HOME%/bin/java -jar ./target/cosense-mcp-1.0.0.jar`
   3. ブラウザで開いたMCP Inspector上で、`cosense_search_pages` と `cosense_get_page` の両ツールが一覧に表示されること、および実際に呼び出してレスポンスが返ることを確認する。
 
 - **ブランチ・Issue・PRによる開発フロー**  
