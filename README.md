@@ -1,5 +1,8 @@
 # Cosense MCP Server
 
+[![GitHub Release](https://img.shields.io/github/v/release/cucl2-similis/cosense-mcp)](https://github.com/cucl2-similis/cosense-mcp/releases/latest)
+[![Download Latest Release](https://img.shields.io/badge/download-latest%20release-blue)](https://github.com/cucl2-similis/cosense-mcp/releases/latest)
+
 Java / Spring AI で実装した、プライベートな [Cosense（旧Scrapbox）](https://scrapbox.io/) ページを  
 AIツールから安全に参照するための[MCP（Model Context Protocol）サーバー](https://modelcontextprotocol.io/docs/learn/server-concepts)です。
 
@@ -44,6 +47,15 @@ Cosense API (scrapbox.io)
 ./mvnw clean package
 ```
 
+ビルドすると `target/cosense-mcp-1.1.0-SNAPSHOT.jar` が生成されます。
+
+### 最新リリースを利用する場合
+
+ローカルでビルドせずに使う場合は、GitHub Releases の最新リリースから  
+`cosense-mcp-<release-version>.jar` をダウンロードして利用できます。
+
+https://github.com/cucl2-similis/cosense-mcp/releases/latest
+
 ### `connect.sid` の取得
 
 1. ブラウザで [Cosense](https://scrapbox.io) にログインする。
@@ -61,7 +73,7 @@ Cosense API (scrapbox.io)
   "mcpServers": {
     "cosense": {
       "command": "java",
-      "args": ["-jar", "/path/to/cosense-mcp-1.1.0-SNAPSHOT.jar"],
+      "args": ["-jar", "/path/to/cosense-mcp-<version>.jar"],
       "env": {
         "COSENSE_PROJECT_NAME": "your-project-name",
         "COSENSE_CONNECT_SID": "s%3A..."
@@ -76,7 +88,7 @@ Cosense API (scrapbox.io)
 ```bash
 COSENSE_PROJECT_NAME=your-project \
 COSENSE_CONNECT_SID='s%3A...' \
-java -jar cosense-mcp-1.1.0-SNAPSHOT.jar
+java -jar /path/to/cosense-mcp-<version>.jar
 ```
 
 ## 環境変数

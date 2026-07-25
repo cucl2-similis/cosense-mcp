@@ -168,6 +168,13 @@ cosense-mcp/
 
 `target/cosense-mcp-1.1.0-SNAPSHOT.jar` が生成される。
 
+### 最新リリースを利用する場合
+
+ローカルビルドを行わずに使用する場合は、GitHub Releases の最新リリースから  
+`cosense-mcp-<release-version>.jar` をダウンロードして利用できる。
+
+https://github.com/cucl2-similis/cosense-mcp/releases/latest
+
 ### `connect.sid` の取得方法
 
 1. ブラウザでCosense（旧Scrapbox）にログインする。
@@ -185,7 +192,7 @@ cosense-mcp/
   "mcpServers": {
     "cosense": {
       "command": "java",
-      "args": ["-jar", "/path/to/cosense-mcp-1.1.0-SNAPSHOT.jar"],
+      "args": ["-jar", "/path/to/cosense-mcp-<version>.jar"],
       "env": {
         "COSENSE_PROJECT_NAME": "your-project-name",
         "COSENSE_CONNECT_SID": "s%3A..."
@@ -202,5 +209,5 @@ STDIO モードで起動するため、コマンドは以下の通り。
 ```bash
 COSENSE_PROJECT_NAME=your-project \
 COSENSE_CONNECT_SID='s%3A...' \
-java -jar cosense-mcp-1.1.0-SNAPSHOT.jar
+java -jar /path/to/cosense-mcp-<version>.jar
 ```
