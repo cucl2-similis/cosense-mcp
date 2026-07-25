@@ -166,7 +166,7 @@ cosense-mcp/
 ./mvnw clean package
 ```
 
-`target/cosense-mcp-1.0.0-SNAPSHOT.jar` が生成される。
+`target/cosense-mcp-1.0.0.jar` が生成される。
 
 ### `connect.sid` の取得方法
 
@@ -185,7 +185,7 @@ cosense-mcp/
   "mcpServers": {
     "cosense": {
       "command": "java",
-      "args": ["-jar", "/path/to/cosense-mcp-1.0.0-SNAPSHOT.jar"],
+      "args": ["-jar", "/path/to/cosense-mcp-1.0.0.jar"],
       "env": {
         "COSENSE_PROJECT_NAME": "your-project-name",
         "COSENSE_CONNECT_SID": "s%3A..."
@@ -202,5 +202,5 @@ STDIO モードで起動するため、コマンドは以下の通り。
 ```bash
 COSENSE_PROJECT_NAME=your-project \
 COSENSE_CONNECT_SID='s%3A...' \
-java -jar cosense-mcp-1.0.0-SNAPSHOT.jar
+java -jar cosense-mcp-1.0.0.jar
 ```

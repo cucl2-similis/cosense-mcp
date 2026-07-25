@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.github.cucl2_similis</groupId>
     <artifactId>cosense-mcp</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>cosense-mcp</name>
     <description/>
     <url/>
