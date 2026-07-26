@@ -1,16 +1,17 @@
-# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve the workflow execution time
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-java-with-maven
+# This workflow will build a release package with Maven and publish the generated JAR to GitHub Releases
+# For more information see: https://cli.github.com/manual/gh_release_create
 
-name: Java CI with Maven
+name: Release Package with Maven
 
 on:
   push:
-    branches: [ "**" ]
-  pull_request:
-    branches: [ "main", "develop" ]
+    tags: [ "v*" ]
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  release:
 
     runs-on: ubuntu-latest
 
@@ -22,5 +23,33 @@ jobs:
         java-version: '25'
         distribution: 'temurin'
         cache: maven
+    - name: Resolve project version
+      run: |
+        # pom.xml の project.version を後続 step で参照できるように環境変数へ保存する。
+        echo "PROJECT_VERSION=$(./mvnw help:evaluate -Dexpression=project.version -q -DforceStdout)" >> "$GITHUB_ENV"
+    - name: Validate tag and project version
+      run: |
+        # リリースタグと pom.xml の版数が一致しない公開を防ぐ。
+        expected_tag="v${PROJECT_VERSION}"
+        actual_tag="${{ github.ref_name }}"
+
+        if [ "$actual_tag" != "$expected_tag" ]; then
+          echo "Tag name ($actual_tag) does not match project.version ($PROJECT_VERSION)." >&2
+          exit 1
+        fi
     - name: Build with Maven
-      run: ./mvnw -B clean test
+      run: ./mvnw -B clean package
+    - name: Create GitHub Release and upload JAR
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        tag="${{ github.ref_name }}"
+        jar_path="target/cosense-mcp-${PROJECT_VERSION}.jar"
+
+        # 既存 Release がある場合は、同じタグに成果物だけを差し替える。
+        if gh release view "$tag" > /dev/null 2>&1; then
+          gh release upload "$tag" "$jar_path" --clobber
+        else
+          # Release が未作成なら、対話モードを避けつつタグ名をタイトルにして作成する。
+          gh release create "$tag" "$jar_path" --title "$tag" --notes ""
+        fi
