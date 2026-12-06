@@ -1,16 +1,33 @@
-// PreToolUse hook: main と develop にいる状態の git commit と git push を止める。
-// 権限設定はコマンドの文字列しか見られないため、今いるブランチの判定をここで補う。
+// PreToolUse hook: main と develop への commit と push を止める。
+// 権限設定はコマンドの文字列しか見られないため、今いるブランチの判定と、push の宛先の判定をここで補う。
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
 const PROTECTED = ["main", "develop"];
 
 // `git -C dir commit` や `git -c key=value push` のような、全体オプション付きの形も対象にする。
-const GIT_WRITE =
-    /\bgit(?:\.exe)?(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+)|\s+--[\w-]+(?:=\S+)?)*\s+(?:commit|push)(?![\w-])/;
+const GLOBAL_OPTIONS = String.raw`(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+)|\s+--[\w-]+(?:=\S+)?)*`;
+const GIT_WRITE = new RegExp(String.raw`\bgit(?:\.exe)?${GLOBAL_OPTIONS}\s+(?:commit|push)(?![\w-])`);
+const GIT_PUSH = new RegExp(String.raw`\bgit(?:\.exe)?${GLOBAL_OPTIONS}\s+push(?![\w-])([^]*)$`);
 
-// マージ後の後片付けは develop で行うため、単独のリモートブランチ削除は通す。
-const REMOTE_DELETE = /^\s*git\s+push\s+[\w.-]+\s+(?:--delete|-d)\s+([\w./-]+)\s*$/;
+// push の引数から、書き込み先のブランチ名を取り出す。
+// 全ブランチを対象にする指定 (--all、--mirror) は、保護対象を含むとみなす。
+function pushTargets(args) {
+    const targets = [];
+    const positional = [];
+    let isDelete = false;
+    for (const token of args.trim().split(/\s+/).filter(Boolean)) {
+        if (token === "--all" || token === "--mirror") return { targets: PROTECTED, isDelete };
+        if (token === "--delete" || token === "-d") isDelete = true;
+        else if (!token.startsWith("-")) positional.push(token);
+    }
+    // 先頭はリモート名で、残りが refspec (`src:dst`、`:dst`、`dst`)。
+    for (const spec of positional.slice(1)) {
+        const dest = spec.replace(/^\+/, "").split(":").pop().replace(/^refs\/heads\//, "");
+        if (dest) targets.push(dest);
+    }
+    return { targets, isDelete };
+}
 
 let input;
 try {
@@ -20,10 +37,29 @@ try {
 }
 
 const command = input?.tool_input?.command ?? "";
-if (!GIT_WRITE.test(command)) process.exit(0);
+const deny = (message) => {
+    console.error(message);
+    process.exit(2);
+};
 
-const deleted = command.match(REMOTE_DELETE)?.[1];
-if (deleted && !PROTECTED.includes(deleted.replace(/^refs\/heads\//, ""))) process.exit(0);
+// `&&` や `;` でつないだ場合も、1つずつ調べる。
+const segments = command.split(/&&|\|\||[;|\n]/).filter((segment) => GIT_WRITE.test(segment));
+if (segments.length === 0) process.exit(0);
+
+// マージ後の後片付けは develop で行うため、保護対象でない単独のリモートブランチ削除は、ブランチの判定から外す。
+const needsBranchCheck = [];
+for (const segment of segments) {
+    const push = segment.match(GIT_PUSH);
+    if (!push) {
+        needsBranchCheck.push(segment);
+        continue;
+    }
+    const { targets, isDelete } = pushTargets(push[1]);
+    const hit = targets.find((target) => PROTECTED.includes(target));
+    if (hit) deny(`${hit} ブランチへの push は禁止されています。作業ブランチを push して、PR を作ってください。`);
+    if (!(isDelete && targets.length > 0)) needsBranchCheck.push(segment);
+}
+if (needsBranchCheck.length === 0) process.exit(0);
 
 // symbolic-ref は、コミットがまだないブランチでも名前を返す。
 const result = spawnSync("git", ["symbolic-ref", "--short", "-q", "HEAD"], {
@@ -33,8 +69,7 @@ const result = spawnSync("git", ["symbolic-ref", "--short", "-q", "HEAD"], {
 const branch = (result.stdout ?? "").trim();
 
 if (PROTECTED.includes(branch)) {
-    console.error(
+    deny(
         `${branch} ブランチでの commit と push は禁止されています。作業ブランチに切り替えてから、別のコマンドとして実行してください。`,
     );
-    process.exit(2);
 }
