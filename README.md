@@ -3,12 +3,12 @@
 [![GitHub Release](https://img.shields.io/github/v/release/cucl2-similis/cosense-mcp)](https://github.com/cucl2-similis/cosense-mcp/releases/latest)
 [![Download Latest Release](https://img.shields.io/badge/download-latest%20release-blue)](https://github.com/cucl2-similis/cosense-mcp/releases/latest)
 
-Java / Spring AI で実装した、プライベートな [Cosense（旧Scrapbox）](https://scrapbox.io/) ページを  
+Java / Spring AI で実装した、プライベートな [Cosense（旧Scrapbox）](https://scrapbox.io/) ページを\
 AIツールから安全に参照するための[MCP（Model Context Protocol）サーバー](https://modelcontextprotocol.io/docs/learn/server-concepts)です。
 
 ## 概要
 
-Claude Desktop などのMCP対応AIツールから、本MCPサーバーを介して、  
+Claude Desktop などのMCP対応AIツールから、本MCPサーバーを介して、\
 プライベートCosenseプロジェクトに蓄積されたナレッジを安全に活用できるようになります。
 
 ```
@@ -51,7 +51,7 @@ Cosense API (scrapbox.io)
 
 ### 最新リリースを利用する場合
 
-ローカルでビルドせずに使う場合は、GitHub Releases の最新リリースから  
+ローカルでビルドせずに使う場合は、GitHub Releases の最新リリースから\
 `cosense-mcp-<release-version>.jar` をダウンロードして利用できます。
 
 https://github.com/cucl2-similis/cosense-mcp/releases/latest
