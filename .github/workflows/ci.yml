@@ -5,9 +5,12 @@ name: Java CI with Maven
 
 on:
   push:
-    branches: [ "**" ]
+    branches: [ "main", "develop" ] # 対象ブランチへの push (マージを含む) で実行
   pull_request:
-    branches: [ "main", "develop" ]
+    branches: [ "main", "develop" ] # 対象ブランチ向けの PR の作成と更新で実行
+
+permissions:
+  contents: read
 
 jobs:
   build:
