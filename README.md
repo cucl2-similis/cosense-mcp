@@ -98,6 +98,17 @@ java -jar /path/to/cosense-mcp-<version>.jar
 | `COSENSE_PROJECT_NAME` | ✓    | 対象Cosenseプロジェクト名       |
 | `COSENSE_CONNECT_SID`  | ✓    | 認証クッキー値（`connect.sid`） |
 
+## 開発
+
+### Git のフックの有効化
+
+commit と push の前に、`connect.sid` の混入を検査します (検査の実行には Node.js が必要です)。\
+clone しただけでは有効にならないため、次のコマンドを1回実行してください。
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## ドキュメント
 
 詳細は [`documents/`](documents/) フォルダを参照してください。

@@ -84,7 +84,8 @@
       "Bash(gh project *)",
       "PowerShell(gh project *)",
       "Edit(./.claude/settings.json)",
-      "Edit(./.claude/hooks/**)"
+      "Edit(./.claude/hooks/**)",
+      "Edit(./.githooks/**)"
     ],
     "deny": [
       "Bash(gh pr merge *)",
@@ -133,7 +134,15 @@
       "Read(**/.env.*)",
       "Edit(**/.env)",
       "Edit(**/.env.*)",
-      "Edit(./.git/**)"
+      "Edit(./.git/**)",
+      "Bash(git commit *--no-verify*)",
+      "PowerShell(git commit *--no-verify*)",
+      "Bash(git commit -n *)",
+      "PowerShell(git commit -n *)",
+      "Bash(git commit * -n *)",
+      "PowerShell(git commit * -n *)",
+      "Bash(git push *--no-verify*)",
+      "PowerShell(git push *--no-verify*)"
     ]
   },
   "hooks": {
@@ -144,6 +153,10 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect-branch.mjs\""
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-secret.mjs\""
           }
         ]
       }
