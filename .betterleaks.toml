@@ -1,0 +1,9 @@
+[extend]
+# betterleaks に同梱の標準ルールを使う。
+useDefault = true
+
+[[rules]]
+id = "cosense-connect-sid"
+description = "Cosense の connect.sid Cookie"
+# 署名付き Cookie の形 (s: または URL エンコードの s%3A で始まり、値と署名を . で区切る)。
+regex = '''s(?:%3[Aa]|:)[A-Za-z0-9_-]{24,}\.[A-Za-z0-9%+/_-]{20,}'''
