@@ -1,0 +1,3 @@
+#!/bin/sh
+# ステージ済みの内容に、認証情報がないかを調べる。
+exec node "$(dirname "$0")/scan.mjs" pre-commit
