@@ -54,7 +54,7 @@
   - `title` (string, required): ページタイトル
 
 - **APIエンドポイント**\
-  `GET https://scrapbox.io/api/pages/{project}/{title}`
+  `GET https://scrapbox.io/api/pages/v2/{project}/{title}`
 
 - **レスポンス構造（抜粋）**
 
