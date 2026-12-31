@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 認証情報 ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+### AI ツールの個人設定 ###
+.claude/settings.local.json
+CLAUDE.local.md

@@ -131,7 +131,7 @@ class CosenseApiServiceTest {
     // documents/test-spec.md: GP-01
     @Test
     void getPageReturnsAllLinesJoinedByLineFeed() {
-        this.server.expect(requestTo("https://scrapbox.io/api/pages/private-project/Spring%20Boot"))
+        this.server.expect(requestTo("https://scrapbox.io/api/pages/v2/private-project/Spring%20Boot"))
                 .andExpect(method(GET))
                 .andRespond(withSuccess("""
                         {
@@ -152,7 +152,7 @@ class CosenseApiServiceTest {
     // documents/test-spec.md: GP-02
     @Test
     void getPageReturnsSingleLineWithoutExtraLineFeed() {
-        this.server.expect(requestTo("https://scrapbox.io/api/pages/private-project/SingleLine"))
+        this.server.expect(requestTo("https://scrapbox.io/api/pages/v2/private-project/SingleLine"))
                 .andExpect(method(GET))
                 .andRespond(withSuccess("""
                         {
@@ -171,7 +171,7 @@ class CosenseApiServiceTest {
     // documents/test-spec.md: GP-03
     @Test
     void getPageMaps404ToReadableMessage() {
-        this.server.expect(requestTo("https://scrapbox.io/api/pages/private-project/missing"))
+        this.server.expect(requestTo("https://scrapbox.io/api/pages/v2/private-project/missing"))
                 .andExpect(method(GET))
                 .andRespond(withStatus(HttpStatus.NOT_FOUND));
 
@@ -183,7 +183,7 @@ class CosenseApiServiceTest {
     // documents/test-spec.md: GP-04
     @Test
     void getPageMaps401ToReadableMessage() {
-        this.server.expect(requestTo("https://scrapbox.io/api/pages/private-project/secret"))
+        this.server.expect(requestTo("https://scrapbox.io/api/pages/v2/private-project/secret"))
                 .andExpect(method(GET))
                 .andRespond(withStatus(HttpStatus.UNAUTHORIZED));
 
@@ -195,7 +195,7 @@ class CosenseApiServiceTest {
     // documents/test-spec.md: GP-05
     @Test
     void getPageMapsOther4xxToReadableMessage() {
-        this.server.expect(requestTo("https://scrapbox.io/api/pages/private-project/invalid"))
+        this.server.expect(requestTo("https://scrapbox.io/api/pages/v2/private-project/invalid"))
                 .andExpect(method(GET))
                 .andRespond(withStatus(HttpStatus.BAD_REQUEST));
 
@@ -207,12 +207,31 @@ class CosenseApiServiceTest {
     // documents/test-spec.md: GP-06
     @Test
     void getPageMaps5xxToReadableMessage() {
-        this.server.expect(requestTo("https://scrapbox.io/api/pages/private-project/failure"))
+        this.server.expect(requestTo("https://scrapbox.io/api/pages/v2/private-project/failure"))
                 .andExpect(method(GET))
                 .andRespond(withStatus(HttpStatus.BAD_GATEWAY));
 
         assertThatThrownBy(() -> this.service.getPageContent("failure"))
                 .isInstanceOf(CosenseApiException.class)
                 .hasMessage("Cosenseサーバーエラーが発生しました (HTTP 502)");
+    }
+
+    // documents/test-spec.md: GP-07
+    @Test
+    void getPageCallsVersion2PageApi() {
+        this.server.expect(requestTo("https://scrapbox.io/api/pages/v2/private-project/Version"))
+                .andExpect(method(GET))
+                .andRespond(withSuccess("""
+                        {
+                          "title": "Version",
+                          "lines": [
+                            { "text": "本文" }
+                          ]
+                        }
+                        """, MediaType.APPLICATION_JSON));
+
+        this.service.getPageContent("Version");
+
+        this.server.verify();
     }
 }

@@ -20,14 +20,14 @@
 
 ### ① `cosense_search_pages`
 
-- **概要**  
-  指定されたキーワードでCosenseプロジェクト内を「全文検索（タイトルおよび本文）」し、  
+- **概要**\
+  指定されたキーワードでCosenseプロジェクト内を「全文検索（タイトルおよび本文）」し、\
   マッチしたページの候補（タイトル一覧）を返す。
 
 - **引数 (JSON Schema)**
   - `query` (string, required): 検索キーワード（単語やエラーメッセージなど）
 
-- **APIエンドポイント**  
+- **APIエンドポイント**\
   `GET https://scrapbox.io/api/pages/{project}/search/query?q={query}`
 
 - **レスポンス構造（抜粋）**
@@ -42,19 +42,19 @@
   }
   ```
 
-- **戻り値**  
+- **戻り値**\
   `pages[].title` を抽出したタイトルの一覧。0件の場合は空リスト。
 
 ### ② `cosense_get_page`
 
-- **概要**  
+- **概要**\
   指定されたタイトルのページ内容（本文テキスト全量）を取得する。
 
 - **引数 (JSON Schema)**
   - `title` (string, required): ページタイトル
 
-- **APIエンドポイント**  
-  `GET https://scrapbox.io/api/pages/{project}/{title}`
+- **APIエンドポイント**\
+  `GET https://scrapbox.io/api/pages/v2/{project}/{title}`
 
 - **レスポンス構造（抜粋）**
 
@@ -69,20 +69,20 @@
   }
   ```
 
-- **戻り値**  
+- **戻り値**\
   `lines[].text` を `\n` で結合した全文テキスト。
 
 ## 4. Cosense API 通信仕様
 
-- **ウェイト処理（負荷軽減）**  
-  Cosenseサーバーへの過度な負荷を防ぐため、APIを呼び出す処理（`RestClient`による通信）の直前に、  
-  最低でも `500ms` のスリープ（ウェイト時間）を挟む防壁ロジックを実装する。  
-  ウェイト時間は設定プロパティ `cosense.api-wait-ms`（デフォルト: `500`）で制御可能とし、  
+- **ウェイト処理（負荷軽減）**\
+  Cosenseサーバーへの過度な負荷を防ぐため、APIを呼び出す処理（`RestClient`による通信）の直前に、\
+  最低でも `500ms` のスリープ（ウェイト時間）を挟む防壁ロジックを実装する。\
+  ウェイト時間は設定プロパティ `cosense.api-wait-ms`（デフォルト: `500`）で制御可能とし、\
   テスト時は `0` を設定することで待機をスキップできる。
 
-- **エラーハンドリング**  
-  APIから4xxや5xxなどのエラーレスポンスを受け取った場合、通信を異常終了させず、  
-  原因（認証失敗、ページ不在等）を人間やAIに分かりやすいエラーメッセージに変換して通知する。  
+- **エラーハンドリング**\
+  APIから4xxや5xxなどのエラーレスポンスを受け取った場合、通信を異常終了させず、\
+  原因（認証失敗、ページ不在等）を人間やAIに分かりやすいエラーメッセージに変換して通知する。\
   具体的なマッピングは以下の通り。
 
   | HTTPステータス | メッセージ例                                        |
@@ -142,15 +142,15 @@ cosense-mcp/
 
 ## 7. テスト方針
 
-- **単体テスト（`CosenseApiServiceTest`）**  
-  `MockRestServiceServer.bindTo(RestClient.Builder)` を使ったピュア単体テスト。  
-  Springコンテキストを起動せず高速に動作する。  
+- **単体テスト（`CosenseApiServiceTest`）**\
+  `MockRestServiceServer.bindTo(RestClient.Builder)` を使ったピュア単体テスト。\
+  Springコンテキストを起動せず高速に動作する。\
   `cosense.api-wait-ms=0` 相当の設定でウェイトをスキップする。
 
-- **ウェイト検証テスト（`CosenseApiServiceWaitTest`）**  
+- **ウェイト検証テスト（`CosenseApiServiceWaitTest`）**\
   デフォルト500msのウェイトが実際に挿入されることを計測ベースで検証する。
 
-- **コンテキストテスト（`CosenseMcpApplicationTests`）**  
+- **コンテキストテスト（`CosenseMcpApplicationTests`）**\
   Springコンテキスト全体が正常に起動できることを確認する統合テスト。
 
 ## 8. セットアップ・起動方法
@@ -166,7 +166,14 @@ cosense-mcp/
 ./mvnw clean package
 ```
 
-`target/cosense-mcp-1.0.0.jar` が生成される。
+`target/cosense-mcp-1.0.1.jar` が生成される。
+
+### 最新リリースを利用する場合
+
+ローカルビルドを行わずに使用する場合は、GitHub Releases の最新リリースから\
+`cosense-mcp-<release-version>.jar` をダウンロードして利用できる。
+
+https://github.com/cucl2-similis/cosense-mcp/releases/latest
 
 ### `connect.sid` の取得方法
 
@@ -185,7 +192,7 @@ cosense-mcp/
   "mcpServers": {
     "cosense": {
       "command": "java",
-      "args": ["-jar", "/path/to/cosense-mcp-1.0.0.jar"],
+      "args": ["-jar", "/path/to/cosense-mcp-<version>.jar"],
       "env": {
         "COSENSE_PROJECT_NAME": "your-project-name",
         "COSENSE_CONNECT_SID": "s%3A..."
@@ -202,5 +209,5 @@ STDIO モードで起動するため、コマンドは以下の通り。
 ```bash
 COSENSE_PROJECT_NAME=your-project \
 COSENSE_CONNECT_SID='s%3A...' \
-java -jar cosense-mcp-1.0.0.jar
+java -jar /path/to/cosense-mcp-<version>.jar
 ```

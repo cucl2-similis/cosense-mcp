@@ -2,31 +2,31 @@
 
 ## 1. 目的
 
-- フェーズ1の参照系機能である `cosense_search_pages` と `cosense_get_page` について、  
+- フェーズ1の参照系機能である `cosense_search_pages` と `cosense_get_page` について、\
   要件定義書とシステム仕様書に沿ったテスト観点を明確化する。
-- 実装は本仕様書に基づいて Red → Green → Refactor で進め、  
+- 実装は本仕様書に基づいて Red → Green → Refactor で進め、\
   仕様追加や修正が発生した場合は本書とテストコードを同時に更新する。
 
 ## 2. 対象範囲
 
-- **MCPツール**  
+- **MCPツール**\
   `cosense_get_page`（現行実装） / `cosense_search_pages`（提供予定）
-- **サービス層**  
+- **サービス層**\
   Cosense API 呼び出し、レスポンス変換、ウェイト制御、HTTPステータスに応じたエラーマッピング
-- **設定**  
+- **設定**\
   `cosense.project-name` / `cosense.connect-sid` /
   `cosense.api-wait-ms`
 
 ## 3. テストレベル
 
-- **単体テスト**  
+- **単体テスト**\
   `CosenseApiService` を対象に、Cosense API 通信結果の変換、エラーマッピング、待機設定の適用を検証する。
-- **コントローラテスト**  
-  `CosenseMcpController` を対象に、MCPツール公開メソッドが  
+- **コントローラテスト**\
+  `CosenseMcpController` を対象に、MCPツール公開メソッドが\
   `CosenseApiService` を使って検索結果やページ本文を返せることを検証する。
-- **コンテキストテスト**  
+- **コンテキストテスト**\
   `CosenseMcpApplication` の起動と、MCPツール公開に必要な Bean の構成が成立することを確認する。
-- **実機確認**  
+- **実機確認**\
   JAR ビルド後に MCP Inspector からツール一覧と応答を確認する。
 
 ## 4. テストケース
@@ -51,6 +51,7 @@
 | GP-04 | 異常系 | APIが401を返す | `認証エラー: connect.sidが無効か期限切れです` が通知される |
 | GP-05 | 異常系 | APIが400など404/401以外の4xxを返す | `リクエストエラーが発生しました (HTTP {コード})` が通知される |
 | GP-06 | 異常系 | APIが5xxを返す | `Cosenseサーバーエラーが発生しました (HTTP {コード})` が通知される |
+| GP-07 | 正常系 | ページ本文を取得する | `/api/pages/v2/{project}/{title}` が呼ばれる |
 
 ### 4.3 ウェイト制御
 
