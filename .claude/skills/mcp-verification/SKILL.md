@@ -16,13 +16,13 @@ JAR 名の版は、`pom.xml` の版に合わせる。
 PowerShell:
 
 ```powershell
-npx @modelcontextprotocol/inspector -e "COSENSE_PROJECT_NAME=$env:COSENSE_PROJECT_NAME" -e "COSENSE_CONNECT_SID=$env:COSENSE_CONNECT_SID" "$env:JAVA_HOME\bin\java.exe" -jar .\target\cosense-mcp-1.0.1.jar
+npx @modelcontextprotocol/inspector -e "COSENSE_PROJECT_NAME=$env:COSENSE_PROJECT_NAME" -e "COSENSE_CONNECT_SID=$env:COSENSE_CONNECT_SID" "$env:JAVA_HOME\bin\java.exe" -jar .\target\cosense-mcp-1.1.0-SNAPSHOT.jar
 ```
 
 コマンドプロンプト:
 
 ```bat
-npx @modelcontextprotocol/inspector -e "COSENSE_PROJECT_NAME=%COSENSE_PROJECT_NAME%" -e "COSENSE_CONNECT_SID=%COSENSE_CONNECT_SID%" "%JAVA_HOME%\bin\java.exe" -jar target\cosense-mcp-1.0.1.jar
+npx @modelcontextprotocol/inspector -e "COSENSE_PROJECT_NAME=%COSENSE_PROJECT_NAME%" -e "COSENSE_CONNECT_SID=%COSENSE_CONNECT_SID%" "%JAVA_HOME%\bin\java.exe" -jar target\cosense-mcp-1.1.0-SNAPSHOT.jar
 ```
 
 ## 確認項目
