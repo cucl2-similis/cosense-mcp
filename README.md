@@ -47,7 +47,7 @@ Cosense API (scrapbox.io)
 ./mvnw clean package
 ```
 
-ビルドすると `target/cosense-mcp-1.1.0-SNAPSHOT.jar` が生成されます。
+ビルドすると `target/cosense-mcp-1.0.1.jar` が生成されます。
 
 ### 最新リリースを利用する場合
 
