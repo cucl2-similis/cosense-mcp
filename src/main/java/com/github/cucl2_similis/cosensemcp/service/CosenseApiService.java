@@ -27,7 +27,7 @@ public class CosenseApiService {
 
     private static final String BASE_URL = "https://scrapbox.io";
     private static final String SEARCH_API_PATH = "/api/pages/{project}/search/query";
-    private static final String PAGE_API_PATH = "/api/pages/{project}/{title}";
+    private static final String PAGE_API_PATH = "/api/pages/v2/{project}/{title}";
     private static final String COOKIE_HEADER_VALUE_PREFIX = "connect.sid=";
 
     private final CosenseProperties properties;
