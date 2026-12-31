@@ -6,7 +6,7 @@ description: ブランチ、コミット、Issue、PR を作成または操作�
 ## Issue とブランチ
 - GitHub の操作は `gh` で行う。
 - 作業の前に Issue を作り、1 Issue、1 PR、レビューの目的は1つにする。
-- Dependabot の PR は、例外として Issue を作らない。
+- Dependabot の PR は例外とし、Issue を作らず、ブランチ名、コミット、PR のタイトルと本文は自動生成のままにする。
 - ひな型を `gh` の本文に使うときは、先頭の `---` で囲まれた部分を除く。
 - `develop` (なければ `main`) から `{種別}/issue-{番号}-{英語の説明}` を切る。
 - 種別は、git-flow の `feature`、`release`、`hotfix` を基本にする (コミットの type と同じでなくてよい)。
