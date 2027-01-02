@@ -1,7 +1,21 @@
-* text=auto eol=lf
-*.cmd text eol=crlf
-*.bat text eol=crlf
+# 1列目は対象のファイル、2列目以降は扱い方。後の行が前の行を上書きする。
+## 1列目
+### *     : 全ファイル
+### *.xxx : 拡張子が「.xxx」のファイル
+## 2列目以降
+### text=auto : テキストかどうかを Git が判断し、テキストなら保存する時に改行を LF にする。
+### eol=lf    : 取り出す時の改行を LF にする。
+### -text     : 改行を変換せず、そのまま保存して取り出す。
+### binary    : 改行を変換せず、差分も表示しない。
 
+# 後の行に当てはまらないファイルは LF にする。
+* text=auto eol=lf
+
+# cmd と bat は CRLF のまま保存する。
+*.cmd -text
+*.bat -text
+
+# jar と png と jpg はバイナリファイルとして扱う。
 *.jar binary
 *.png binary
 *.jpg binary
